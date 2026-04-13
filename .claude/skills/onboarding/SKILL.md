@@ -5,7 +5,7 @@ description: Use when the user asks to be walked through, onboarded to, or taugh
 
 # Onboarding (Progressive Disclosure Walkthrough)
 
-Teach one step at a time, gated on user confirmation. Uses the `AskUserQuestion` tool as a click-to-advance mechanism so the user controls pacing and can interrupt.
+Teach one layer at a time, gated on user confirmation. Uses the `AskUserQuestion` tool as a click-to-advance mechanism so the user controls pacing and can interrupt.
 
 ## When to use
 
@@ -19,34 +19,34 @@ Do **not** use for quick factual questions, single-shot explanations, or when th
 
 Extract these from the user's request. Infer defaults silently; only ask if genuinely ambiguous.
 
-| Parameter  | Default                          | Notes                                                                                                   |
-| ---------- | -------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `topic`    | required                         | File path, directory, module, library, concept, or system.                                              |
-| `depth`    | 6–8 steps                        | Count of discrete disclosure steps. More = slower.                                                      |
-| `audience` | senior engineer new to this area | Adjusts vocabulary and assumed background.                                                              |
-| `extras`   | diagram, acronyms, cheat sheet   | Optional: ASCII diagram first, inline acronym definitions, key-files cheat sheet with `file:line` refs. |
+| Parameter | Default | Notes |
+|-----------|---------|-------|
+| `topic` | required | File path, directory, module, library, concept, or system. |
+| `depth` | 6–8 steps | Count of discrete disclosure layers. More = slower. |
+| `audience` | senior engineer new to this area | Adjusts vocabulary and assumed background. |
+| `extras` | diagram, acronyms, cheat sheet | Optional: ASCII diagram first, inline acronym definitions, key-files cheat sheet with `file:line` refs. |
 
 ## Workflow
 
 1. **Research the topic first.** Read the entry point, identify the main collaborators, confirm file paths. Do not start the walkthrough blind — wrong file refs destroy trust.
-2. **Draft a step plan** — a numbered list of `depth` steps, ordered birds-eye → implementation detail. Each step must stand alone and build on the previous.
+2. **Draft a layer plan** — a numbered list of `depth` steps, ordered birds-eye → implementation detail. Each step must stand alone and build on the previous.
 3. **(Optional) ASCII diagram first**, before any steps, if `extras` includes a diagram or the topic is structural.
 4. **For each step:**
-   - Write as much as the topic needs — do not truncate a step to hit a word count. A simple step may be 150 words; a dense one may be 600. Prose + minimal code snippets + `path/file.ts:LN` references. Define acronyms inline on first use.
+   - Write as much as the topic needs — do not truncate a layer to hit a word count. A simple step may be 150 words; a dense one may be 600. Prose + minimal code snippets + `path/file.ts:LN` references. Define acronyms inline on first use.
    - End the step with exactly one `AskUserQuestion` call:
      - `question`: "Ready for step N+1: <next step title>?" (or "Wrap up with the cheat sheet?" on the last step)
      - `header`: "Step N/total" (≤12 chars)
      - `options` (two — the tool's minimum, used as a single advance gate, not a branch choice):
-       1. `{ label: "Continue →", description: "Advance to the next step" }`
+       1. `{ label: "Continue →", description: "Advance to the next layer" }`
        2. `{ label: "Pause — I have a question", description: "Stop here and let me ask before continuing" }`
      - `multiSelect: false`
    - **STOP** after the tool call. Do not write the next step until the user answers.
 5. **If the user picks "Pause":** answer their question, then re-offer the same Continue/Pause question so they can resume without restating.
 6. **Final step:** include a cheat sheet — key files with `file:line` refs, acronym glossary, one-sentence TL;DR. **Do not call `AskUserQuestion` after the final step.**
 
-## Default step plan (codebase / system walkthrough)
+## Default layer plan (codebase / system walkthrough)
 
-Use this skeleton, collapsing or dropping steps to hit `depth`. Don't pad.
+Use this skeleton, collapsing or dropping layers to hit `depth`. Don't pad.
 
 1. **Birds-eye view** — what it does, where it fits, one data-flow sentence.
 2. **Entry point + configuration surface** — how it boots, what configures it.
@@ -90,15 +90,15 @@ Use progressive disclosure — one step per message, gated on my confirmation vi
 
 ## Common mistakes
 
-| Mistake                                                          | Why it fails                                                                                  |
-| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Dumping multiple steps per message                               | Kills pacing; user loses the interactive rhythm.                                              |
-| Using `AskUserQuestion` for branching ("which path to explore?") | This workflow is linear. Branches belong in a follow-up.                                      |
-| Skipping the research phase                                      | Produces wrong file refs and shallow explanations.                                            |
-| Walls of code per step                                           | Quote only the 3–8 lines that carry the idea.                                                 |
-| Forgetting acronym definitions                                   | The user asked to _learn_, not to decode.                                                     |
-| Re-prompting after the user goes quiet                           | Respect abandonment; they'll resume when ready.                                               |
-| Hitting an arbitrary word count                                  | Truncating a dense step to hit a budget leaves the user confused. Write what the topic needs. |
+| Mistake | Why it fails |
+|---------|--------------|
+| Dumping multiple steps per message | Kills pacing; user loses the interactive rhythm. |
+| Using `AskUserQuestion` for branching ("which path to explore?") | This workflow is linear. Branches belong in a follow-up. |
+| Skipping the research phase | Produces wrong file refs and shallow explanations. |
+| Walls of code per step | Quote only the 3–8 lines that carry the idea. |
+| Forgetting acronym definitions | The user asked to *learn*, not to decode. |
+| Re-prompting after the user goes quiet | Respect abandonment; they'll resume when ready. |
+| Hitting an arbitrary word count | Truncating a dense layer to hit a budget leaves the user confused. Write what the topic needs. |
 
 ## Note on testing
 
