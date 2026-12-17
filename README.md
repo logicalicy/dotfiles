@@ -48,14 +48,14 @@ fi
 
 ## Review a plan or change
 
-Follow the [review execution guide](.agents/skills/review-code-cross-model/references/review-execution.md) for prerequisites, provider and model selection (including the default Cursor adapter), prepare commands for all input modes, payload approval and reviewer execution. Install the complete skills pack and review tools together so all linked instructions and scripts are available.
+Follow the [review execution guide](.agents/skills/review-code-cross-model/references/review-execution.md) for prerequisites, provider and model selection (including the default Cursor adapter), prepare commands for all input modes, authorisation, payload inspection, digest verification and reviewer execution. Install the complete skills pack and review tools together so all linked instructions and scripts are available.
 
 ## Extend the review tools
 
 - **Providers.** Add an adapter implementing `acceptsModel(model)` and `review({ payload, model })` in [scripts/adapters](scripts/adapters/). Register it in [the adapter registry](scripts/adapters/index.mjs).
 - **Limits.** Review payload and bundle limits live in `scripts/review-bundle-limits.mjs`. Subprocess defaults live in `scripts/command-limits.mjs`.
-- **Prompts.** Edit the review instructions in [scripts/prompts](scripts/prompts/). They remain part of the approved payload.
-- **Tests.** Run `node --test tests/*.test.mjs` to check the provider contract, approval gates and source capture.
+- **Prompts.** Edit the review instructions in [scripts/prompts](scripts/prompts/). They remain part of the inspected payload.
+- **Tests.** Run `node --test tests/*.test.mjs` to check the provider contract, digest verification and source capture.
 
 ## Replay a concrete example
 

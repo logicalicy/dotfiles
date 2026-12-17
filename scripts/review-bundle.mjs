@@ -31,7 +31,7 @@ export function makeBundle(kind, model, snapshot, { provider = DEFAULT_PROVIDER,
 
 export function readApproved(path, digest, available = adapters) {
   if (!APPROVAL_DIGEST_PATTERN.test(digest ?? '')) {
-    throw new Error('Preview the payload and provide its approved SHA-256 with --approve.');
+    throw new Error('Inspect the preview and provide its SHA-256 with --approve.');
   }
   const info = lstatSync(path);
   if (!info.isFile() || info.size > MAX_SERIALIZED_REVIEW_BUNDLE_BYTES) {
@@ -40,7 +40,7 @@ export function readApproved(path, digest, available = adapters) {
   const bundle = JSON.parse(readFileSync(path, 'utf8'));
   if (typeof bundle.payload !== 'string' || payloadSize(bundle.payload) > MAX_REVIEW_PAYLOAD_BYTES ||
       sha256(bundle.payload) !== digest || bundle.sha256 !== digest) {
-    throw new Error('The captured payload differs from the approved SHA-256.');
+    throw new Error('The captured payload differs from the inspected SHA-256.');
   }
   const { provider = DEFAULT_PROVIDER, model } = JSON.parse(bundle.payload);
   const adapter = selectAdapter(provider, model, available);
