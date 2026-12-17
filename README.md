@@ -46,50 +46,7 @@ fi
 
 ## Review a plan or change
 
-- **Requirements.** Node.js 24. Git for diffs. An authenticated GitHub CLI for PR mode.
-- **Reviewer.** Use your signed-in Cursor CLI; choose an exact Grok model ID from `cursor-agent models`. Other review providers can be added through the adapter registry.
-- **Location.** Run from the target project's root. Use `scripts/review.mjs` when running directly from this checkout.
-
-### 1. Prepare and approve
-
-```sh
-review_dir=$(mktemp -d)
-model=your-grok-model-id
-node .agents/review-tools/review.mjs prepare plan \
-  --file plan.md --model "$model" --bundle "$review_dir/plan.json"
-```
-
-| Input | Prepare arguments |
-|---|---|
-| Saved plan and context | `plan --file plan.md --context requirements.md` |
-| Tracked staged and unstaged changes | `local` |
-| Scoped local diff | `local --path src/event-import.js` |
-| Supplied unified patch | `patch --file change.diff` |
-| Explicit files including untracked files | `files --file src/event-import.js --file test/event-import.js` |
-| Pinned GitHub pull request | `pr --pr https://github.com/OWNER/REPO/pull/NUMBER --account YOUR_LOGIN` |
-
-- **Options.** Supply `--model` and `--bundle` for every mode. Provider defaults to Cursor; use `--provider cursor` to select it explicitly.
-- **Scope.** Select text files inside the project. Use `--partial` for a manually narrowed patch or file set. Path-filtered diffs are partial automatically. An empty diff creates no bundle. For payloads over 64 KiB, select a narrower scope.
-- **Approval.** Inspect the exact preview and approve its printed SHA-256. Keep bundles in a temporary directory.
-
-### 2. Run the reviewer
-
-```sh
-node .agents/review-tools/review.mjs run \
-  --bundle "$review_dir/plan.json" --approve APPROVED_SHA256
-```
-
-- **Automated.** The Cursor adapter uses Ask mode, the built-in sandbox and an empty directory. Cursor retains its usual user configuration. Choose settings appropriate to the approved material.
-- **Manual.** Print the same approved bytes and paste them into a new Cursor or Grok Build chat with the specified model.
-
-```sh
-node .agents/review-tools/review.mjs manual \
-  --bundle "$review_dir/plan.json" --approve APPROVED_SHA256
-```
-
-### 3. Verify and act
-
-Check findings against the actual project. Record the reviewed scope and model identity when known. Apply confirmed local fixes when requested and rerun the affected checks.
+Follow the [review execution guide](.agents/skills/review-code-cross-model/references/review-execution.md) for prerequisites, provider and model selection (including the default Cursor adapter), prepare commands for all input modes, payload approval and reviewer execution. Install the complete skills pack and review tools together so all linked instructions and scripts are available.
 
 ## Extend the review tools
 
