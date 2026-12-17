@@ -8,7 +8,7 @@ const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
 const readSkill = name => readFileSync(new URL(`${name}/SKILL.md`, skills), 'utf8');
 
 const expectedSkills = [
-  'code-readability', 'create-commit-msg', 'declarative-code', 'error-handling', 'goal-discovery', 'onboarding', 'review-code-cross-model',
+  'code-readability', 'create-commit-msg', 'declarative-code', 'error-handling', 'facet', 'goal-discovery', 'hhh-ai-evals', 'onboarding', 'review-code-cross-model',
   'review-plan-cross-model', 'review-pr-cross-model', 'scannable-writing', 'summarize-work',
   'testing-conventions', 'verify-and-replay',
 ];
