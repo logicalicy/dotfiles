@@ -30,6 +30,8 @@ fi
 
 | Skill | When to use |
 |---|---|
+| [FACET](.agents/skills/facet/SKILL.md) | Structure system design and implementation handoffs. |
+| [HHH AI evals](.agents/skills/hhh-ai-evals/SKILL.md) | Design LLM evaluation suites using nine failure modes. |
 | [Goal discovery](.agents/skills/goal-discovery/SKILL.md) | Clarify behaviour and acceptance criteria. |
 | [Plan review](.agents/skills/review-plan-cross-model/SKILL.md) | Challenge a plan with a second model. |
 | [Code review](.agents/skills/review-code-cross-model/SKILL.md) | Review a local diff, patch or files. |
