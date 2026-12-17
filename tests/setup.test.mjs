@@ -79,7 +79,7 @@ describe('README setup', () => {
     }
   });
 
-  it('runs the installed review through the registered Cursor adapter with the exact approved bytes', t => {
+  it('runs the installed review through the registered Cursor adapter with the exact inspected bytes', t => {
     const project = repo(t);
     const fixture = scratch(t);
     execFileSync('/bin/sh', ['-c', setup.replace('project=/path/to/your/project', 'project="$1"'), 'setup', project], {
@@ -138,7 +138,7 @@ describe('README setup', () => {
       assert.equal(payload.provider, 'cursor');
       assert.equal(payload.kind, mode);
       assert.ok(bundle.payload.includes(expected));
-      const args = { review_dir: bundleDir, approved_sha256: bundle.sha256 };
+      const args = { review_dir: bundleDir, review_sha256: bundle.sha256 };
       assert.equal(execute(manual, args), bundle.payload);
       const receipt = JSON.parse(execute(run, args));
       assert.equal(receipt.findings, 'fixture finding');

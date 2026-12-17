@@ -6,7 +6,7 @@ Use this procedure for plan, code and pull request reviews. Install the complete
 
 - **Runtime.** Use Node.js 20.11 or newer (the CLI uses [import.meta.filename](https://nodejs.org/api/esm.html#importmetafilename)). Prefer a [maintained LTS release](https://nodejs.org/en/about/previous-releases).
 - **Reviewer.** Choose a supported provider and an exact model ID from a different model family when known. Cursor CLI is the default registered adapter. For Cursor, run `cursor-agent models` using a signed-in account. The bundled Cursor adapter currently accepts Grok model IDs. Select an exact Grok model ID from the available roster when using this adapter. Other providers can be registered through the review tool adapter registry. Ask the user if model selection is ambiguous.
-- **Missing tools.** For the default adapter, install Cursor CLI using its [official CLI page](https://cursor.com/cli). If automated execution is unavailable, use the manual route with the same approved model and available provider. Stop if the required provider or model is unavailable.
+- **Missing tools.** For the default adapter, install Cursor CLI using its [official CLI page](https://cursor.com/cli). If automated execution is unavailable, use the manual route with the same selected model and available provider. Stop if the required provider or model is unavailable.
 - **Git.** Local and PR modes require Git. PR mode also requires an authenticated GitHub CLI and a clone whose origin matches the PR repository. Supply the expected login using `--account`. The tool verifies that login before reading PR content.
 
 Check the runtime and select the review entry point for an installed project or the distribution checkout:
@@ -42,25 +42,27 @@ model=SELECTED_MODEL_ID
 
 - **Scope.** Use `--context requirements.md` for selected plan context. Use `--path src/example.js` to narrow a local or PR diff. Path-filtered diffs are partial automatically. Use `--partial` for a manually narrowed patch or file set. Each file must be inside the project.
 - **Limits.** An empty patch creates no bundle. If the payload exceeds 64 KiB, select a narrower scope and prepare a new bundle.
-- **Approval.** Inspect the complete printed payload for credentials, private information and out-of-scope material. Show the user the exact payload, provider, model, scope and SHA-256 digest. Obtain approval of that digest before sharing. If anything changes, prepare a fresh bundle and obtain approval again.
+- **Authorisation.** An explicit request for cross-model review, including invoking any of the review skills, authorises sharing the in-scope payload with the selected reviewer. Inspect the complete printed payload for credentials, private information and out-of-scope material before dispatch. Remove any such material and prepare and inspect a fresh bundle. Proceed using the printed SHA-256 digest without asking for another approval. Ask the user only if the review requires additional disclosure beyond their authorised scope or changes a provider or model they specified.
 
-## 3. Send the exact approved payload
+## 3. Send the inspected payload
 
-After approval, set `approved_sha256` to the digest the user approved and run:
-
-```sh
-node "$review_cli" run --bundle "$review_dir/review.json" --approve "$approved_sha256"
-```
-
-For the default Cursor adapter, the review tool launches `cursor-agent` with the selected model, Ask mode, sandboxing enabled and a temporary empty working directory. Cursor retains its user configuration. Confirm that configuration is appropriate for the approved material.
-
-If the CLI is unavailable, print the same approved payload with:
+After inspection, set `review_sha256` to the digest printed by the prepare command and run:
 
 ```sh
-node "$review_cli" manual --bundle "$review_dir/review.json" --approve "$approved_sha256"
+node "$review_cli" run --bundle "$review_dir/review.json" --approve "$review_sha256"
 ```
 
-Paste only those bytes into a new chat using the approved provider and model. If a different supported provider or model is required, prepare and approve a new bundle before sharing.
+The `--approve` flag checks that the dispatched payload matches the inspected SHA-256. It does not require a separate user approval.
+
+For the default Cursor adapter, the review tool launches `cursor-agent` with the selected model, Ask mode, sandboxing enabled and a temporary empty working directory. Cursor retains its user configuration. Confirm that configuration is appropriate for the inspected material.
+
+If the CLI is unavailable, print the same inspected payload with:
+
+```sh
+node "$review_cli" manual --bundle "$review_dir/review.json" --approve "$review_sha256"
+```
+
+Paste only those bytes into a new chat using the selected provider and model. If a different supported provider or model is required, prepare and inspect a fresh bundle. Confirm any change to a provider or model the user specified.
 
 ## 4. Verify the output
 

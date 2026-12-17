@@ -41,7 +41,7 @@ describe('provider and payload approval', () => {
   const source = { partial: false, files: [{ label: 'main.js', text: '42\n' }] };
 
   const denied = [
-    ['missing approval', (bundle) => ({ bundle, digest: undefined }), /approved SHA-256/],
+    ['missing approval', (bundle) => ({ bundle, digest: undefined }), /provide its SHA-256/],
     ['wrong digest', (bundle) => ({ bundle, digest: 'a'.repeat(64) }), /differs/],
     ['changed model', (bundle) => ({
       bundle: { ...bundle, payload: bundle.payload.replace(model, 'grok-5') },
