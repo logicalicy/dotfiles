@@ -8,13 +8,18 @@ const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
 const readSkill = name => readFileSync(new URL(`${name}/SKILL.md`, skills), 'utf8');
 
 const expectedSkills = [
-  'code-readability', 'create-commit-msg', 'declarative-code', 'error-handling', 'facet', 'goal-discovery', 'hhh-ai-evals', 'onboarding', 'review-code-cross-model',
+  'ai-eval', 'code-readability', 'create-commit-msg', 'declarative-code', 'error-handling', 'facet', 'goal-discovery', 'hhh-ai-evals', 'onboarding', 'review-code-cross-model',
   'review-plan-cross-model', 'review-pr-cross-model', 'scannable-writing', 'summarize-work',
   'testing-conventions', 'verify-and-replay',
 ];
 
 describe('portable skill catalogue', () => {
   it('contains the expected skills', () => assert.deepEqual(readdirSync(skills).sort(), expectedSkills));
+
+  it('keeps AI eval explicitly invoked', () => {
+    const policy = readFileSync(new URL('ai-eval/agents/openai.yaml', skills), 'utf8');
+    assert.match(policy, /^policy:\n  allow_implicit_invocation: false\n$/);
+  });
 
   it('states the purpose of each maintained JavaScript module in one short comment', () => {
     for (const directory of ['scripts', 'examples', 'tests']) {

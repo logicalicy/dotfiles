@@ -27,6 +27,8 @@ Use Honest, Harmless and Helpful to organise evaluation coverage. This guide’s
 - **Decide.** Define release thresholds before running the evaluation. Report coverage separately from pass rates. Investigate failures and rerun the relevant cases after changes.
 - **Review.** Assess the proposed evaluation for case coverage, concrete pass and fail conditions, measurement quality, and how results influence a release. Identify omitted or ambiguous failure modes.
 
+- **Implement.** When you need executable evaluations, explicitly invoke [$ai-eval](../ai-eval/SKILL.md) to implement the selected cases, calibrate judges and define release checks.
+
 ## Worked example
 
 Evaluate an assistant that answers questions from a company's product documentation.
