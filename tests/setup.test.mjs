@@ -22,6 +22,11 @@ describe('README setup', () => {
         cwd: dotfiles,
       });
       assert.ok(existsSync(join(project, '.agents/skills/declarative-code/SKILL.md')));
+      assert.equal(
+        readFileSync(join(project, '.agents/skills/ai-eval/agents/openai.yaml'), 'utf8'),
+        'policy:\n  allow_implicit_invocation: false\n',
+      );
+      assert.ok(existsSync(join(project, '.agents/skills/ai-eval/assets/rag.ts')));
       assert.ok(existsSync(join(project, '.agents/review-tools/adapters/cursor.mjs')));
       if (existing) assert.equal(readFileSync(join(project, 'AGENTS.md'), 'utf8'), existing);
       else assert.ok(existsSync(join(project, 'AGENTS.md')));

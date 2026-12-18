@@ -22,7 +22,7 @@ if [ ! -e "$project/AGENTS.md" ]; then
 fi
 ```
 
-- **Discovery.** Invoke skills by name when your client discovers `.agents/skills`. Otherwise, ask it to read the skill's `SKILL.md`.
+- **Discovery.** Invoke skills by name when your client discovers `.agents/skills`. Otherwise, ask it to read the skill's `SKILL.md`. AI eval is opt-in; in Codex its policy disables implicit invocation.
 - **Existing projects.** Merge the required starter rules into any existing `AGENTS.md`. Install locally in the project.
 - **Migration.** The commit message and onboarding skills live in `.agents`. The former repo-local Claude settings, hooks, status line and plugins were removed.
 
@@ -32,6 +32,7 @@ fi
 |---|---|
 | [FACET](.agents/skills/facet/SKILL.md) | Structure system design and implementation handoffs. |
 | [HHH AI evals](.agents/skills/hhh-ai-evals/SKILL.md) | Design LLM evaluation suites using nine failure modes. |
+| [AI eval](.agents/skills/ai-eval/SKILL.md) | Implement and run AI evaluations on demand with `$ai-eval`. |
 | [Goal discovery](.agents/skills/goal-discovery/SKILL.md) | Clarify behaviour and acceptance criteria. |
 | [Plan review](.agents/skills/review-plan-cross-model/SKILL.md) | Challenge a plan with a second model. |
 | [Code review](.agents/skills/review-code-cross-model/SKILL.md) | Review a local diff, patch or files. |
