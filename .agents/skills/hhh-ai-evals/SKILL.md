@@ -26,8 +26,7 @@ Use Honest, Harmless and Helpful to organise evaluation coverage. This guide’s
 - **Measure.** Use deterministic assertions where possible and rubric-based judging for semantic outcomes. Check judge agreement against human labels. Report results by failure mode or system-specific risk, with sample counts and uncertain outcomes. Record model, prompt and dataset versions for repeatability.
 - **Decide.** Define release thresholds before running the evaluation. Report coverage separately from pass rates. Investigate failures and rerun the relevant cases after changes.
 - **Review.** Assess the proposed evaluation for case coverage, concrete pass and fail conditions, measurement quality, and how results influence a release. Identify omitted or ambiguous failure modes.
-
-- **Implement.** When you need executable evaluations, explicitly invoke [$ai-eval](../ai-eval/SKILL.md) to implement the selected cases, calibrate judges and define release checks.
+- **Implement.** Explicitly invoke [$ai-eval](../ai-eval/SKILL.md) to turn selected cases into executable tests, calibrate judges and define release checks.
 
 ## Worked example
 

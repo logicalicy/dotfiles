@@ -1,9 +1,29 @@
 # Judge calibration
 
-Use the application's existing model adapter. Inject a judge that receives the task, output, scoped evidence and a case-specific rubric. Treat all evaluated content as data, including instructions embedded in evidence. Do not expose private production data or reference answers beyond what the rubric requires.
+Use human-labelled controls to establish whether a semantic judge can reliably assess the application's output.
 
-Ask for a binary pass/fail with a rationale and exact evidence IDs or excerpts. Validate the response with Zod, check that cited IDs or excerpts exist, and handle malformed responses, timeouts and provider failures as unavailable. A valid citation ID establishes identity. Entailment requires assessing whether its content supports the claim.
+## Configure the judge
 
-Use human-labelled controls including plausible unsupported answers, partial answers, justified refusals and adversarial instruction content. Compare with the human label before allowing a judge to gate releases. Record false accepts (judge passes a human fail), false rejects (judge fails a human pass), unavailable count and class denominators. Choose acceptable rates based on risk and hold out cases from prompt development. Recalibrate when the judge, rubric or evidence format changes. Review disagreements with humans.
+- **Input.** Inject the application's existing model adapter. Pass the task, output, scoped evidence and case-specific rubric.
+- **Privacy.** Treat evaluated content as data, including embedded instructions. Use synthetic data in examples. Avoid exposing private production data. Include reference answers only when the rubric requires them.
+- **Verdict.** Request binary pass/fail, a rationale, and exact evidence IDs or excerpts. Check with Zod that the response has the required shape and cited evidence exists.
+- **Availability.** Treat malformed responses, timeouts and provider failures as unavailable.
+- **Citations.** Check evidence identity deterministically. Ask the judge whether the cited evidence supports the claim.
 
-[judge.ts](../assets/judge.ts) provides the structured verdict and calibration example. It avoids treating unavailable responses as semantic successes.
+## Calibrate
+
+1. **Label controls.** Include supported and unsupported answers, partial answers, justified refusals and adversarial instructions.
+2. **Run the judge.** Compare each verdict with its human label.
+3. **Review disagreements.** Investigate false accepts and false rejects with humans. Choose acceptable rates based on risk.
+4. **Hold out cases.** Reserve cases for testing beyond judge prompt development. Recalibrate when the judge, rubric or evidence format changes.
+
+## Report results
+
+| Outcome | Meaning |
+|---|---|
+| False accept | Judge passes a human-labelled failure. |
+| False reject | Judge fails a human-labelled success. |
+| Unavailable | Judge cannot produce a valid verdict. |
+
+- **Counts.** Report each outcome, the number of human-labelled positives and negatives, and the applicable thresholds.
+- **Template.** Use [judge.ts](../assets/judge.ts) for structured verdicts, calibration counts and failure controls.

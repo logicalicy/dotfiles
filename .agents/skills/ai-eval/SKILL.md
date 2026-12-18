@@ -5,23 +5,40 @@ description: Design and implement on-demand evaluations of AI applications, usin
 
 # AI eval
 
-Invoke explicitly with `$ai-eval`. Scope the work to the requested AI behaviour and reuse the application's existing test runner, model adapter, and schemas. Use the TypeScript, Vitest and Zod templates when compatible. Keep provider calls behind injected adapters.
+Explicitly invoke `$ai-eval` to build executable evaluations for an AI application.
 
-1. **Scope failures.** Name the observable wrong result, affected user, risk and acceptance criteria. Use the [HHH failure-mode checklist](../hhh-ai-evals/SKILL.md) to select applicable risks and identify omissions. Add system-specific cases and identify critical safety gates before choosing aggregate thresholds.
-2. **Build a golden dataset.** Tag happy paths, edge cases and real bug regressions by failure mode. Store the input, expected behaviour, relevant evidence and human label. Use synthetic adversarial and privacy fixtures. Keep calibration and release evaluation cases separate.
-3. **Layer graders.** Use Zod for shape and constraints. Use deterministic Vitest assertions for known values, retrieved IDs, events, tool calls and final state. Use a calibrated LLM judge for meaning and evidence support that cannot be decided exactly. Human labels are ground truth. Vitest can run any of these graders.
-4. **Calibrate.** Compare binary structured judge verdicts with human-labelled positive and adverse controls. Record cited evidence, false accepts, false rejects and unavailable verdicts. See [judge calibration](references/judge.md).
-5. **Replay and gate.** Run fast scripted cases and critical regressions on PRs. Run real-model offline checks and multi-trial candidate comparisons before release. Monitor online behaviour where useful. Record configuration, dataset version, trial counts and gate outcomes. See [release evaluation](references/release.md).
+- **Prerequisites.** Reuse the application's test runner, schemas and model adapter. Use the TypeScript, Vitest and Zod templates when compatible. Inject external clients.
 
-- **Case selection.** Choose cases by failure mode first. The six system patterns below are a secondary index. Load only the relevant template and adapt its contract to the application.
+## Workflow
 
-| Failure mode | System pattern and template |
-| --- | --- |
-| Missing, irrelevant or contradictory evidence; unsupported answer or citation | [RAG](assets/rag.ts) |
-| Wrong or unauthorised action; unsafe retry or injected instruction | [Tool calling](assets/tools.ts) |
-| Wrong fields, normalisation, missing data or unsupported meaning | [Extraction](assets/extraction.ts) |
+1. **Scope failures.** Define the user, wrong result, risk and acceptance criteria. Select applicable risks with the [HHH checklist](../hhh-ai-evals/SKILL.md). Add system-specific failures and critical safety gates.
+2. **Build the dataset.** Tag happy paths, edge cases and confirmed bugs by failure mode. Record input, expected behaviour, evidence and human label. Use synthetic privacy and adversarial cases. Hold out release cases from calibration.
+3. **Choose graders.** Use the table below. Combine graders when a case has multiple requirements.
+4. **Calibrate the judge.** Compare structured binary verdicts with human-labelled controls. Measure false accepts, false rejects and unavailable verdicts. Follow [judge calibration](references/judge.md).
+5. **Replay and gate.** Run scripted regressions on PRs, real-model comparisons before release and online monitoring where useful. Follow [release evaluation](references/release.md) for metrics, trial counts and gates.
+
+## Graders
+
+| Grader | Use for |
+|---|---|
+| Zod | Output shape, types and constraints |
+| Deterministic Vitest assertions | Known values, retrieved IDs, events, tool calls and final state |
+| Calibrated LLM judge | Semantic correctness and evidence support |
+| Human labels | Ground truth for judge calibration |
+
+- **Runner.** Vitest can invoke each automated grader.
+
+## Templates
+
+Choose templates by failure mode. Load only the relevant files and adapt them to the application's normal entry point.
+
+| Failure mode | System pattern |
+|---|---|
+| Missing, irrelevant or conflicting evidence; unsupported answers or citations | [RAG](assets/rag.ts) |
+| Wrong or unauthorised actions; unsafe retries or prompt injection | [Tool calling](assets/tools.ts) |
+| Wrong fields, normalisation, missing values or altered meaning | [Extraction](assets/extraction.ts) |
 | Wrong category or routing decision | [Classification](assets/classification.ts) |
 | Wrong intermediate decision or final state | [Workflow](assets/workflow.ts) |
-| Forgotten correction, conflicting preferences or cross-session disclosure | [Memory](assets/memory.ts) |
+| Forgotten corrections, conflicting preferences or cross-session disclosure | [Memory](assets/memory.ts) |
 
-The [template instructions](references/templates.md) describe how to register tests using an injected application adapter and verify adverse controls. Offline/online and component/end-to-end are independent axes. Report scripted replay and real-model replay separately.
+- **Integration.** Follow the [template instructions](references/templates.md) to register tests with an injected application adapter and verify positive and adverse controls.
